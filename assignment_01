@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Products </title>
+
+<style>
+body{
+    font-family: Arial;
+    margin:20px;
+}
+
+#productContainer{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:20px;
+}
+
+.card{
+    border:1px solid #ccc;
+    border-radius:10px;
+    padding:15px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card:hover{
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.card img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+}
+
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+}
+
+.popup-content{
+    background:white;
+    width:350px;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+.close{
+    float:right;
+    cursor:pointer;
+    color:red;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+<div id="productContainer"></div>
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <span class="close" onclick="closePopup()">✖</span>
+        <h2 id="popupTitle"></h2>
+        <img id="popupImage" width="150">
+        <p id="popupDesc"></p>
+    </div>
+</div>
+
+<script>
+
+fetch("https://dummyjson.com/products?limit=12")
+.then(function(res){return res.json()})
+.then(function (data) {
+    let container = document.getElementById("productContainer");
+
+    data.products.forEach(product => {
+        let card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <img src="${product.thumbnail}">
+            <h3>${product.title}</h3>
+            <p>$${product.price}</p>
+        `;
+
+        card.onclick = () => openPopup(product);
+
+        container.appendChild(card);
+    });
+});
+
+function openPopup(product){
+    document.getElementById("popupTitle").innerText = product.title;
+    document.getElementById("popupImage").src = product.thumbnail;
+    document.getElementById("popupDesc").innerText = product.description;
+
+    document.getElementById("popup").style.display = "block";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
